@@ -1409,6 +1409,7 @@ CONTAINS
                                     N0*(delta*basal_hydro%P_o( vi)/N0)**(s)*10**(e0/Cc*(1.0_dp - s))) ! Bueler and Van Pelt 2015 eq. 24
         if (testing_water_layer) then     ! If subtracting water layer pressure from effective pressure to also account for an influence of the actual water layer instead of only the till
           basal_hydro%N_til( vi) = basal_hydro%N_til( vi) - rho_w*g*basal_hydro%W( vi)
+          basal_hydro%N_til( vi) = max(delta*basal_hydro%P_o( vi), basal_hydro%P_o( vi) - basal_hydro%P( vi))
         end if
       !else
       !  basal_hydro%N_til( vi) = 0.0_dp
